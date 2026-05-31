@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7c3aed" />
+    <meta name="description" content="PurpDaily：一个极简的每日任务应用，只保存在本地浏览器。" />
+    <title>PurpDaily · 每日任务</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="PurpDaily 首页">
+          <span class="brand-mark">PD</span>
+          <span>
+            <strong>PurpDaily</strong>
+            <small>每日任务</small>
+          </span>
+        </a>
+        <button class="ghost-button" id="resetTodayButton" type="button" title="清空今天的完成状态">
+          重置今日
+        </button>
+      </header>
+
+      <main>
+        <section class="hero-card" aria-labelledby="heroTitle">
+          <div>
+            <p class="eyebrow" id="todayLabel">今天</p>
+            <h1 id="heroTitle">把今天过成想要的样子</h1>
+            <p class="hero-copy">只记录每天都会重复做的小事。勾选完成，明天自动重新开始。</p>
+          </div>
+
+          <div class="progress-card" aria-live="polite">
+            <div class="progress-ring" id="progressRing" role="img" aria-label="今日任务进度">
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-meta">
+              <strong id="progressText">0 / 0</strong>
+              <small id="streakText">连续达标 0 天</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel add-panel" aria-labelledby="addTaskTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Create</p>
+              <h2 id="addTaskTitle">添加每日任务</h2>
+            </div>
+          </div>
+          <form class="task-form" id="taskForm">
+            <label class="sr-only" for="taskInput">任务名称</label>
+            <input
+              id="taskInput"
+              name="task"
+              autocomplete="off"
+              maxlength="60"
+              placeholder="例如：阅读 20 分钟"
+              required
+            />
+            <button class="primary-button" type="submit">添加</button>
+          </form>
+          <div class="quick-actions" aria-label="快捷添加">
+            <button type="button" data-template="喝水 8 杯">喝水 8 杯</button>
+            <button type="button" data-template="运动 15 分钟">运动 15 分钟</button>
+            <button type="button" data-template="睡前复盘">睡前复盘</button>
+          </div>
+        </section>
+
+        <section class="panel task-panel" aria-labelledby="taskListTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2 id="taskListTitle">今日任务</h2>
+            </div>
+            <span class="badge" id="remainingBadge">还没有任务</span>
+          </div>
+
+          <ul class="task-list" id="taskList"></ul>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">✦</div>
+            <h3>先添加一个每日任务</h3>
+            <p>建议从最小的一件事开始，比如“整理桌面 5 分钟”。</p>
+          </div>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="historyTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">History</p>
+              <h2 id="historyTitle">近 7 天</h2>
+            </div>
+          </div>
+          <div class="history-grid" id="historyGrid" aria-label="最近七天完成率"></div>
+        </section>
+      </main>
+
+      <footer class="footer-note">
+        数据只保存在当前浏览器的 localStorage，不会上传到任何服务器。
+      </footer>
+    </div>
+
+    <template id="taskTemplate">
+      <li class="task-card">
+        <label class="task-checkline">
+          <input type="checkbox" />
+          <span class="custom-check" aria-hidden="true"></span>
+          <span class="task-title"></span>
+        </label>
+        <div class="task-actions">
+          <button type="button" data-action="edit" title="编辑任务">编辑</button>
+          <button type="button" data-action="delete" title="删除任务">删除</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
